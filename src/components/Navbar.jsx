@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Phone, Droplets } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
+import { config, getPhoneHref } from '../config';
+import { getIcon } from '../utils/iconMap';
 
 const navLinks = [
   { label: 'Services', href: '#services' },
@@ -12,6 +14,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const BrandIcon = getIcon(config.brandIcon);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -39,30 +42,28 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo */}
           <a href="#" className="flex items-center gap-2 group">
             <div className={`p-2 rounded-xl transition-all duration-300 ${
-              scrolled 
-                ? 'bg-primary text-white' 
+              scrolled
+                ? 'bg-primary text-white'
                 : 'bg-white/15 backdrop-blur-sm text-white'
             } group-hover:scale-105`}>
-              <Droplets className="w-6 h-6" />
+              <BrandIcon className="w-6 h-6" />
             </div>
             <div className="flex flex-col">
               <span className={`font-display font-bold text-lg leading-tight transition-colors duration-300 ${
                 scrolled ? 'text-primary-dark' : 'text-white'
               }`}>
-                Superior Clean
+                {config.businessName}
               </span>
               <span className={`text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors duration-300 ${
                 scrolled ? 'text-accent' : 'text-accent-light'
               }`}>
-                HTX LLC
+                {config.businessTagline}
               </span>
             </div>
           </a>
 
-          {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map(link => (
               <a
@@ -79,10 +80,9 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <a
-              href="tel:+13464460050"
+              href={getPhoneHref(config.phone)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
                 scrolled
                   ? 'text-primary hover:bg-primary/5'
@@ -90,7 +90,7 @@ export default function Navbar() {
               }`}
             >
               <Phone className="w-4 h-4" />
-              (346) 446-0050
+              {config.phone}
             </a>
             <a
               href="#contact"
@@ -100,7 +100,6 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             id="mobile-menu-btn"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -116,7 +115,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
       <div
         className={`lg:hidden fixed inset-0 top-0 bg-primary-dark/98 backdrop-blur-2xl transition-all duration-500 ${
           mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
@@ -142,12 +140,12 @@ export default function Navbar() {
 
           <div className="mt-auto flex flex-col gap-3">
             <a
-              href="tel:+13464460050"
+              href={getPhoneHref(config.phone)}
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center gap-3 bg-white/10 text-white py-4 rounded-2xl text-lg font-bold hover:bg-white/20 transition-all duration-300"
             >
               <Phone className="w-5 h-5" />
-              (346) 446-0050
+              {config.phone}
             </a>
             <a
               href="#contact"
@@ -159,7 +157,6 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Close button in overlay */}
         <button
           onClick={() => setMobileOpen(false)}
           className="absolute top-6 right-6 p-2 text-white/80 hover:text-white rounded-xl hover:bg-white/10 transition-all"

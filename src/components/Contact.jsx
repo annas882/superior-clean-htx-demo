@@ -12,33 +12,7 @@ import {
   Home,
 } from 'lucide-react';
 import { useReveal } from '../hooks/useReveal';
-
-const serviceOptions = [
-  'Residential Pressure Washing',
-  'Commercial Pressure Washing',
-  'House Washing',
-  'Driveway Cleaning',
-  'Sidewalk Cleaning',
-  'Patio Cleaning',
-  'Deck Cleaning',
-  'Exterior Surface Cleaning',
-  'Other',
-];
-
-const serviceAreas = [
-  'Houston',
-  'Katy',
-  'Sugar Land',
-  'Pearland',
-  'The Woodlands',
-  'Spring',
-  'Cypress',
-  'Missouri City',
-  'League City',
-  'Pasadena',
-  'Baytown',
-  'Humble',
-];
+import { config, getPhoneHref } from '../config';
 
 export default function Contact() {
   const [headerRef, headerVisible] = useReveal(0.1);
@@ -46,10 +20,11 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const serviceOptions = [...config.services.map(s => s.title), 'Other'];
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate form submission
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
@@ -59,7 +34,6 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 sm:py-32 bg-surface water-texture">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div
           ref={headerRef}
           className={`text-center max-w-2xl mx-auto mb-16 transition-all duration-700 ${
@@ -76,17 +50,15 @@ export default function Contact() {
             Today
           </h2>
           <p className="text-text-secondary text-lg leading-relaxed">
-            Ready to make your property shine? Fill out the form below or call us directly.
+            Ready to get started? Fill out the form below or call us directly.
             We respond to all inquiries within 2 hours during business hours.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
-          {/* Contact Info */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Phone Card */}
             <a
-              href="tel:+13464460050"
+              href={getPhoneHref(config.phone)}
               className="group flex items-start gap-4 bg-white rounded-2xl p-6 border border-border/50 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300"
             >
               <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
@@ -94,12 +66,11 @@ export default function Contact() {
               </div>
               <div>
                 <p className="font-bold text-text-primary mb-0.5">Call Us Now</p>
-                <p className="text-primary font-bold text-lg">(346) 446-0050</p>
+                <p className="text-primary font-bold text-lg">{config.phone}</p>
                 <p className="text-text-light text-sm mt-1">Tap to call — Free estimates</p>
               </div>
             </a>
 
-            {/* Hours Card */}
             <div className="bg-white rounded-2xl p-6 border border-border/50">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
@@ -109,23 +80,22 @@ export default function Contact() {
                   <p className="font-bold text-text-primary mb-2">Business Hours</p>
                   <div className="space-y-1 text-sm">
                     <div className="flex justify-between gap-6">
-                      <span className="text-text-secondary">Mon – Fri</span>
-                      <span className="font-semibold text-text-primary">7:00 AM – 7:00 PM</span>
+                      <span className="text-text-secondary">{config.businessHours.weekdays.label}</span>
+                      <span className="font-semibold text-text-primary">{config.businessHours.weekdays.hours}</span>
                     </div>
                     <div className="flex justify-between gap-6">
-                      <span className="text-text-secondary">Saturday</span>
-                      <span className="font-semibold text-text-primary">8:00 AM – 5:00 PM</span>
+                      <span className="text-text-secondary">{config.businessHours.saturday.label}</span>
+                      <span className="font-semibold text-text-primary">{config.businessHours.saturday.hours}</span>
                     </div>
                     <div className="flex justify-between gap-6">
-                      <span className="text-text-secondary">Sunday</span>
-                      <span className="font-semibold text-text-primary">By Appointment</span>
+                      <span className="text-text-secondary">{config.businessHours.sunday.label}</span>
+                      <span className="font-semibold text-text-primary">{config.businessHours.sunday.hours}</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Location Card */}
             <div className="bg-white rounded-2xl p-6 border border-border/50">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
@@ -134,10 +104,10 @@ export default function Contact() {
                 <div>
                   <p className="font-bold text-text-primary mb-2">Service Area</p>
                   <p className="text-text-secondary text-sm mb-3">
-                    Proudly serving the Greater Houston metropolitan area
+                    Proudly serving {config.city}, {config.state} and surrounding areas
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {serviceAreas.map(area => (
+                    {config.serviceAreas.map(area => (
                       <span
                         key={area}
                         className="text-xs font-medium text-primary/70 bg-primary/5 px-2.5 py-1 rounded-lg"
@@ -151,7 +121,6 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Contact Form */}
           <div
             ref={formRef}
             className={`lg:col-span-3 transition-all duration-700 ${
@@ -168,21 +137,20 @@ export default function Contact() {
                     Quote Request Received!
                   </h3>
                   <p className="text-text-secondary max-w-md mx-auto mb-6">
-                    Thank you for contacting Superior Clean HTX. We'll get back to you within 
+                    Thank you for contacting {config.businessName}. We'll get back to you within
                     2 hours with a detailed estimate. Want faster service?
                   </p>
                   <a
-                    href="tel:+13464460050"
+                    href={getPhoneHref(config.phone)}
                     className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-xl font-bold transition-all duration-300 hover:scale-105"
                   >
                     <Phone className="w-4 h-4" />
-                    Call Now — (346) 446-0050
+                    Call Now — {config.phone}
                   </a>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
-                    {/* Name */}
                     <div>
                       <label htmlFor="contact-name" className="block text-sm font-semibold text-text-primary mb-2">
                         Full Name *
@@ -199,7 +167,6 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    {/* Phone */}
                     <div>
                       <label htmlFor="contact-phone" className="block text-sm font-semibold text-text-primary mb-2">
                         Phone Number *
@@ -210,14 +177,13 @@ export default function Contact() {
                           id="contact-phone"
                           type="tel"
                           required
-                          placeholder="(346) 555-0123"
+                          placeholder="Your Phone Number"
                           className="w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-surface text-text-primary placeholder:text-text-light focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-300"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Email */}
                   <div>
                     <label htmlFor="contact-email" className="block text-sm font-semibold text-text-primary mb-2">
                       Email Address
@@ -227,13 +193,12 @@ export default function Contact() {
                       <input
                         id="contact-email"
                         type="email"
-                        placeholder="john@example.com"
+                        placeholder="your.email@example.com"
                         className="w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-surface text-text-primary placeholder:text-text-light focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-300"
                       />
                     </div>
                   </div>
 
-                  {/* Address */}
                   <div>
                     <label htmlFor="contact-address" className="block text-sm font-semibold text-text-primary mb-2">
                       Property Address
@@ -243,13 +208,12 @@ export default function Contact() {
                       <input
                         id="contact-address"
                         type="text"
-                        placeholder="123 Main St, Houston, TX"
+                        placeholder={`123 Main St, ${config.city}, ${config.state}`}
                         className="w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-surface text-text-primary placeholder:text-text-light focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-300"
                       />
                     </div>
                   </div>
 
-                  {/* Service */}
                   <div>
                     <label htmlFor="contact-service" className="block text-sm font-semibold text-text-primary mb-2">
                       Service Needed *
@@ -267,7 +231,6 @@ export default function Contact() {
                     </select>
                   </div>
 
-                  {/* Message */}
                   <div>
                     <label htmlFor="contact-message" className="block text-sm font-semibold text-text-primary mb-2">
                       Additional Details
@@ -277,13 +240,12 @@ export default function Contact() {
                       <textarea
                         id="contact-message"
                         rows={4}
-                        placeholder="Tell us about your property, approximate square footage, and any specific concerns..."
+                        placeholder="Tell us about your property, project scope, and any specific concerns..."
                         className="w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-surface text-text-primary placeholder:text-text-light focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-300 resize-none"
                       />
                     </div>
                   </div>
 
-                  {/* Submit */}
                   <button
                     type="submit"
                     id="contact-submit"

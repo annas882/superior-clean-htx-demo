@@ -1,77 +1,10 @@
-import {
-  Home,
-  Building2,
-  Warehouse,
-  CarFront,
-  Footprints,
-  Sun,
-  TreePine,
-  Sparkles,
-  ArrowRight,
-} from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
 import { useStaggerReveal } from '../hooks/useReveal';
-
-const services = [
-  {
-    icon: Home,
-    title: 'Residential Pressure Washing',
-    description:
-      'Complete exterior cleaning for your home. We safely remove years of dirt, mildew, and staining from every surface — restoring your home\'s curb appeal.',
-    tags: ['Homes', 'Apartments'],
-  },
-  {
-    icon: Building2,
-    title: 'Commercial Pressure Washing',
-    description:
-      'Keep your business looking professional and inviting. We clean storefronts, parking garages, office buildings, and more with commercial-grade equipment.',
-    tags: ['Offices', 'Retail'],
-  },
-  {
-    icon: Warehouse,
-    title: 'House Washing',
-    description:
-      'Soft wash and pressure wash techniques tailored to your home\'s exterior. We eliminate algae, mold, and grime without damaging paint or siding.',
-    tags: ['Vinyl', 'Brick', 'Stucco'],
-  },
-  {
-    icon: CarFront,
-    title: 'Driveway Cleaning',
-    description:
-      'Remove oil stains, tire marks, and embedded grime from concrete and paver driveways. See the dramatic before & after difference.',
-    tags: ['Concrete', 'Pavers'],
-  },
-  {
-    icon: Footprints,
-    title: 'Sidewalk Cleaning',
-    description:
-      'Restore walkways and sidewalks to like-new condition. Eliminate slippery algae buildup and unsightly discoloration.',
-    tags: ['Walkways', 'Paths'],
-  },
-  {
-    icon: Sun,
-    title: 'Patio Cleaning',
-    description:
-      'Revitalize your outdoor living space. We deep-clean patios of all materials — from natural stone to stamped concrete.',
-    tags: ['Stone', 'Concrete'],
-  },
-  {
-    icon: TreePine,
-    title: 'Deck Cleaning',
-    description:
-      'Extend the life of your wood or composite deck with professional cleaning that removes gray weathering, mold, and slippery buildup.',
-    tags: ['Wood', 'Composite'],
-  },
-  {
-    icon: Sparkles,
-    title: 'Exterior Surface Cleaning',
-    description:
-      'Fences, retaining walls, gutters, and more. If it\'s outside and dirty, we can make it look brand new with our surface cleaning services.',
-    tags: ['Fences', 'Walls'],
-  },
-];
+import { config } from '../config';
+import { getIcon } from '../utils/iconMap';
 
 export default function Services() {
-  const [refs, visibleItems] = useStaggerReveal(services.length, 80);
+  const [refs, visibleItems] = useStaggerReveal(config.services.length, 80);
 
   return (
     <section id="services" className="py-24 sm:py-32 bg-surface water-texture">
@@ -83,19 +16,19 @@ export default function Services() {
             <span className="text-sm font-semibold text-primary">Our Services</span>
           </div>
           <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-text-primary mb-5">
-            Professional Pressure Washing{' '}
-            <span className="gradient-text">Services in Houston</span>
+            Professional {config.industryLabel}{' '}
+            <span className="gradient-text">in {config.city}</span>
           </h2>
           <p className="text-text-secondary text-lg leading-relaxed">
-            From residential driveways to large commercial properties, we deliver spotless
-            results with industry-leading equipment and eco-friendly cleaning solutions.
+            From residential projects to large commercial properties, we deliver outstanding
+            results with professional equipment and proven techniques.
           </p>
         </div>
 
         {/* Services Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map((service, i) => {
-            const Icon = service.icon;
+          {config.services.map((service, i) => {
+            const Icon = getIcon(service.icon);
             const isVis = visibleItems.has(i);
             return (
               <div
@@ -105,12 +38,10 @@ export default function Services() {
                   isVis ? 'animate-fade-in-up' : 'opacity-0'
                 }`}
               >
-                {/* Icon */}
                 <div className="w-14 h-14 bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
                   <Icon className="w-7 h-7 text-primary group-hover:text-white transition-colors duration-300" />
                 </div>
 
-                {/* Content */}
                 <h3 className="font-display font-bold text-lg text-text-primary mb-2 group-hover:text-primary transition-colors duration-300">
                   {service.title}
                 </h3>
@@ -118,7 +49,6 @@ export default function Services() {
                   {service.description}
                 </p>
 
-                {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {service.tags.map(tag => (
                     <span
@@ -130,7 +60,6 @@ export default function Services() {
                   ))}
                 </div>
 
-                {/* Link */}
                 <a
                   href="#contact"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0"
